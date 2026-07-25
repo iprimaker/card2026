@@ -14,6 +14,7 @@ const CARD_WIDTH = 697;
 const CARD_HEIGHT = 1016;
 
 const RARITY_LIST = {
+
     A: [
         {
             id: "star2",
@@ -34,9 +35,14 @@ const RARITY_LIST = {
 
     B: [
         {
-            id: "preparing",
+            id: "star3",
             name: "★★★　３",
             path: "./B_rank3.png"
+        },
+        {
+            id: "star4",
+            name: "★★★★　４",
+            path: "./B_rank4.png"
         }
     ]
 };
@@ -53,12 +59,15 @@ export function initRarity(){
     const raritySelect =
         document.getElementById("rarity");
 
-    const config = getCurrentCardType();
+    const config =
+        getCurrentCardType();
 
     if(!rarityArea || !raritySelect){
+
         console.error(
             "星数選択のHTML要素が見つかりません"
         );
+
         return;
     }
 
@@ -93,63 +102,61 @@ export function initRarity(){
     });
 
     /* ===========================
-       Bタイプは準備中
-    =========================== */
-
-    if(config.type === "B"){
-
-        raritySelect.value = "preparing";
-        raritySelect.disabled = true;
-
-        cancelRarityRequest();
-        removeAllRarityObjects();
-
-        return;
-    }
-
-    /* ===========================
        星数変更
     =========================== */
 
- raritySelect.onchange = () => {
+    raritySelect.onchange = () => {
 
-    const selected = rarities.find(
-        rarity => rarity.id === raritySelect.value
-    );
+        const selected =
+            rarities.find(
+                rarity =>
+                    rarity.id === raritySelect.value
+            );
 
-    if(!selected) return;
+        if(!selected) return;
 
-    if(selected.path){
-        drawRarity(selected.path);
-    }else{
-        cancelRarityRequest();
-        removeAllRarityObjects();
-    }
+        if(selected.path){
 
-    requestAnimationFrame(() => {
-        updateFrameForRarity();
+            drawRarity(selected.path);
+
+        }else{
+
+            cancelRarityRequest();
+            removeAllRarityObjects();
+        }
 
         requestAnimationFrame(() => {
-            updateCurrentAttribute();
-            updateBuzzPowerForRarity();
-            updateTextStyle();
+
+            updateFrameForRarity();
+
+            requestAnimationFrame(() => {
+
+                updateCurrentAttribute();
+                updateBuzzPowerForRarity();
+                updateTextStyle();
+
+            });
+
         });
-    });
-};
+    };
 
-// 初期値は星3
-raritySelect.value = "star3";
+    /* ===========================
+       初期値
+    =========================== */
 
-const defaultRarity = rarities.find(
-    rarity => rarity.id === raritySelect.value
-);
+    raritySelect.value = "star3";
 
-if(defaultRarity?.path){
-    drawRarity(defaultRarity.path);
-}
+    const defaultRarity =
+        rarities.find(
+            rarity =>
+                rarity.id === raritySelect.value
+        );
 
-// 初期状態では、ほかの機能は app.js 側で初期化されるため、
-// ここで再更新しなくてもよい
+    if(defaultRarity?.path){
+
+        drawRarity(defaultRarity.path);
+
+    }
 }
 
 /* ===========================
@@ -158,7 +165,8 @@ if(defaultRarity?.path){
 
 function drawRarity(path){
 
-    const canvas = getCanvas();
+    const canvas =
+        getCanvas();
 
     if(!canvas || !path) return;
 
@@ -176,9 +184,6 @@ function drawRarity(path){
 
     cloneCachedImage(path, img => {
 
-        /*
-         * 過去の読込結果なら無視
-         */
         if(currentRequestId !== rarityRequestId){
 
             console.log(
@@ -202,6 +207,7 @@ function drawRarity(path){
         removeAllRarityObjects();
 
         img.set({
+
             left: CARD_WIDTH / 2,
             top: CARD_HEIGHT / 2,
 
@@ -216,6 +222,7 @@ function drawRarity(path){
 
             visible: true,
             opacity: 1
+
         });
 
         img.layerType = "rarity";
@@ -226,9 +233,6 @@ function drawRarity(path){
 
         sortLayers();
 
-        /*
-         * 念のため最前面へ
-         */
         rarityObject.bringToFront();
 
         canvas.requestRenderAll();
@@ -239,7 +243,21 @@ function drawRarity(path){
             img.width,
             img.height
         );
+
     });
+
+}
+
+/* ===========================
+   現在のレアリティ取得
+=========================== */
+
+export function getCurrentRarity(){
+
+    const raritySelect =
+        document.getElementById("rarity");
+
+    return raritySelect?.value || "star3";
 }
 
 /* ===========================
@@ -249,6 +267,7 @@ function drawRarity(path){
 function cancelRarityRequest(){
 
     rarityRequestId++;
+
 }
 
 /* ===========================
@@ -257,7 +276,8 @@ function cancelRarityRequest(){
 
 function removeAllRarityObjects(){
 
-    const canvas = getCanvas();
+    const canvas =
+        getCanvas();
 
     if(!canvas) return;
 
@@ -268,8 +288,12 @@ function removeAllRarityObjects(){
         );
 
     rarityObjects.forEach(object => {
+
         canvas.remove(object);
+
     });
 
     rarityObject = null;
+
+    canvas.requestRenderAll();
 }
