@@ -24,6 +24,14 @@ const PRELOAD_IMAGES = [
     "./flameB4_2.png",
     "./flameB5_2.png",
     "./flameB6_2.png",
+
+     // フレーム素材：おねがい(★４）
+    "./flameB1_3.png",
+    "./flameB2_3.png",
+    "./flameB3_3.png",
+    "./flameB4_3.png",
+    "./flameB5_3.png",
+    "./flameB6_3.png",
     
     // レアリティ素材：ひみつ
     "./A_rank2.png",
