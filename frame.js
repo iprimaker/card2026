@@ -42,13 +42,12 @@ const FRAME_LIST = {
         ],
 
         star4: [
-            // 将来、Bタイプの★4素材ができたらここを差し替える
-            { id: "frame1", name: "すき（ピンク）", path: "./flameB1_2.png" },
-            { id: "frame2", name: "ゆめ（あお）", path: "./flameB2_2.png" },
-            { id: "frame3", name: "ゆうじょう（みどり）", path: "./flameB3_2.png" },
-            { id: "frame4", name: "ゆうき（きいろ）", path: "./flameB4_2.png" },
-            { id: "frame5", name: "じょうねつ（あか） ", path: "./flameB5_2.png" },
-            { id: "frame6", name: "きぼう（むらさき） ", path: "./flameB6_2.png" }
+            { id: "frame1", name: "すき（ピンク）", path: "./flameB1_3.png" },
+            { id: "frame2", name: "ゆめ（あお）", path: "./flameB2_3.png" },
+            { id: "frame3", name: "ゆうじょう（みどり）", path: "./flameB3_3.png" },
+            { id: "frame4", name: "ゆうき（きいろ）", path: "./flameB4_3.png" },
+            { id: "frame5", name: "じょうねつ（あか） ", path: "./flameB5_3.png" },
+            { id: "frame6", name: "きぼう（むらさき） ", path: "./flameB6_3.png" }
         ]
     }
 };
