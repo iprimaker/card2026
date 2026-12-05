@@ -190,5 +190,5 @@ function setSaveButtonState(disabled) {
 
     saveButton.textContent = disabled
         ? "保存中…"
-        : "画像を保存";
+        : "保存";
 }

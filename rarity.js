@@ -31,7 +31,6 @@ const RARITY_LIST = {
 
     // おねがいの★3・★4はフレームの画像に星が含まれる。
     B: [
-        { id: "star2", name: "★2", badge: true },
         { id: "star3", name: "★3" },
         { id: "star4", name: "★4" }
     ]
@@ -102,10 +101,6 @@ export function initRarity(){
 
         cancelRarityRequest();
         removeAllRarityObjects();
-
-        if(selected.badge){
-            drawTwoStarBadge();
-        }
     };
 
     raritySelect.onchange = () => {
@@ -118,49 +113,6 @@ export function initRarity(){
 
     raritySelect.value = "star3";
     applySelection();
-}
-
-function drawTwoStarBadge(){
-    const canvas = getCanvas();
-    if(!canvas) return;
-
-    // ★3フレームの右下にある星を覆う、★2用のバッジ。
-    const background = new fabric.Path(
-        "M 482 952 Q 516 925 564 914 Q 607 904 626 888 " +
-        "Q 633 884 643 884 L 678 884 Q 695 884 695 901 " +
-        "L 695 987 Q 695 1009 673 1009 L 496 1009 " +
-        "Q 478 1009 478 991 L 478 968 Q 478 958 482 952 Z",
-        {
-            fill: "#fff6dc",
-            stroke: "#fffdf6",
-            strokeWidth: 3
-        }
-    );
-
-    const stars = new fabric.Text("★★", {
-        left: 596,
-        top: 956,
-        originX: "center",
-        originY: "center",
-        angle: -8,
-        fontFamily: "sans-serif",
-        fontSize: 63,
-        lineHeight: 1,
-        charSpacing: 60,
-        fill: "#ffcf50",
-        stroke: "#985818",
-        strokeWidth: 1.5,
-        paintFirst: "stroke"
-    });
-
-    const badge = new fabric.Group([background, stars], {
-        selectable: false,
-        evented: false
-    });
-
-    badge.layerType = "rarityBadge";
-    canvas.add(badge);
-    sortLayers();
 }
 
 /* ===========================
@@ -284,7 +236,7 @@ function removeAllRarityObjects(){
     const rarityObjects =
         canvas.getObjects().filter(
             object =>
-                object.layerType === "rarity" || object.layerType === "rarityBadge"
+                object.layerType === "rarity"
         );
 
     rarityObjects.forEach(object => {

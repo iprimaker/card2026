@@ -165,9 +165,9 @@ header h1{
     min-width:0;
     margin:0 0 18px;
     padding:12px 14px 14px;
-    border:1px solid #eadff3;
+    border:1px solid #ad96bc;
     border-radius:16px;
-    background:rgba(255,255,255,.72);
+    background:#faf6fc;
 }
 
 .menuGroup legend{
@@ -194,11 +194,39 @@ header h1{
 .item select{
     width:100%;
     padding:11px;
-    border:none;
+    min-height:44px;
+    border:1px solid #897499;
     border-radius:12px;
-    background:#fff;
-    box-shadow:inset 0 0 0 1px #eadff3;
-    font-size:15px;
+    background-color:#fff;
+    color:#35273f;
+    font-size:16px;
+}
+
+.item select{
+    cursor:pointer;
+}
+
+.item input[type="file"]{
+    padding:6px;
+    cursor:pointer;
+}
+
+.item input[type="file"]::file-selector-button{
+    margin-inline-end:8px;
+    padding:6px 10px;
+    border:1px solid #897499;
+    border-radius:8px;
+    background:#f4eafa;
+    color:#4f365d;
+    font:inherit;
+    cursor:pointer;
+}
+
+.item input[type="text"]:focus-visible,
+.item input[type="file"]:focus-visible,
+.item select:focus-visible{
+    outline:2px solid #a83271;
+    outline-offset:2px;
 }
 
 .preview{
@@ -218,39 +246,41 @@ header h1{
     overflow:hidden;
 }
 
-.previewActions{
+.floatingButtons{
+    position:fixed;
+    right:max(24px, env(safe-area-inset-right));
+    bottom:max(24px, env(safe-area-inset-bottom));
+    z-index:1001;
     display:flex;
-    justify-content:center;
-    gap:10px;
-    padding-top:10px;
+    flex-direction:column;
+    gap:14px;
 }
 
-.previewActions button{
-    min-height:44px;
-    padding:9px 22px;
-    border:1px solid transparent;
-    border-radius:12px;
-    font-size:15px;
+.floatingButtons button{
+    width:64px;
+    height:64px;
+    border:none;
+    border-radius:50%;
+    color:#fff;
+    font-size:13px;
     font-weight:700;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
     cursor:pointer;
 }
 
-#resetButton{
-    border-color:#e4d2ec;
-    background:#fff;
-    color:#604669;
-}
-
 #saveButton{
-    background:#a83271;
-    color:#fff;
+    background:linear-gradient(135deg,#ff5d8f 0%,#ff7a7a 45%,#ffa36c 100%);
 }
 
-.previewActions button:hover{
-    filter:brightness(.94);
+#resetButton{
+    background:linear-gradient(135deg,#999,#666);
 }
 
-.previewActions button:disabled{
+.floatingButtons button:hover{
+    filter:brightness(.95);
+}
+
+.floatingButtons button:disabled{
     opacity:.65;
     cursor:wait;
 }
@@ -425,11 +455,22 @@ header h1{
         height:clamp(250px, 52svh, 440px);
     }
 
+    .floatingButtons{
+        right:max(16px, env(safe-area-inset-right));
+        bottom:max(16px, env(safe-area-inset-bottom));
+    }
+
+    .floatingButtons button{
+        width:58px;
+        height:58px;
+        font-size:12px;
+    }
+
     .menu{
         order:2;
         width:100%;
         min-width:0;
-        padding:16px;
+        padding:16px 16px calc(160px + env(safe-area-inset-bottom));
         border-right:none;
         border-bottom:1px solid rgba(255,255,255,.7);
         overflow-y:visible;
@@ -479,6 +520,7 @@ header h1{
 }
 
 .serialSlider{
+    border:1px solid #897499;
     position:relative;
 
     display:flex;
@@ -676,6 +718,7 @@ header h1{
 }
 
 .cardTypeSlider{
+    border:1px solid #897499;
     position:relative;
 
     display:flex;
@@ -786,7 +829,7 @@ body.modalOpen{
 }
 
 /* 読み込み中は保存・新規ボタンを非表示 */
-body.isLoading .previewActions{
+body.isLoading .floatingButtons{
     display:none;
 }
 
