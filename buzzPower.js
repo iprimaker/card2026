@@ -234,7 +234,9 @@ function setupBuzzPowerSelect({
 
     buzzPowerArea.style.display = "block";
 
-    buzzPowers.forEach(buzz => {
+    const options = [...buzzPowers, { id: "hidden", name: "非表示" }];
+
+    options.forEach(buzz => {
 
         const option =
             document.createElement("option");
@@ -245,7 +247,7 @@ function setupBuzzPowerSelect({
         buzzPowerSelect.appendChild(option);
     });
 
-    const previousExists = buzzPowers.some(
+    const previousExists = options.some(
         buzz => buzz.id === previousValue
     );
 
