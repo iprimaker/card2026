@@ -4,6 +4,7 @@ const LAYER_ORDER = {
     background: 0,
     character: 10,
     frame: 20,
+    rarityBadge: 25,
     attribute: 30,
     buzzPower: 40,
     text: 50,

@@ -250,7 +250,7 @@ function restoreTextState(state){
 function resizePreview(){
 
     const preview =
-        document.querySelector(".preview");
+        document.querySelector(".previewStage");
 
     const canvas = getCanvas();
 
@@ -262,10 +262,10 @@ function resizePreview(){
             : 40;
 
     const availableWidth =
-        preview.clientWidth - margin;
+        Math.max(1, preview.clientWidth - margin);
 
     const availableHeight =
-        preview.clientHeight - margin;
+        Math.max(1, preview.clientHeight - margin);
 
     const scale = Math.min(
         availableWidth / CARD_WIDTH,

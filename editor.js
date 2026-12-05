@@ -38,8 +38,6 @@ const PRELOAD_IMAGES = [
     "./A_rank3.png",
     "./A_rank4.png",
     
-    //レアリティ素材：おねがい
-    
 
     // 属性素材：ひみつ
     "./attributeA_1.png",
@@ -217,7 +215,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 
     // ---------- お知らせ ----------
-    const NEWS_VERSION = "20260709-3";
+    const NEWS_VERSION = "2.16";
 
     const newsButton =
         document.getElementById("newsButton");

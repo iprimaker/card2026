@@ -76,7 +76,7 @@ export function updateFrameForRarity(){
 
     setupFrameSelect({
         preserveSelection: true,
-        updateRelatedObjects: true
+        updateRelatedObjects: false
     });
 }
 /* ===========================
