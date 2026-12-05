@@ -1,8 +1,11 @@
 import { getCanvas } from "./canvas.js";
 import { sortLayers } from "./layer.js";
+import { getCurrentCardType } from "./config.js";
 import { cloneCachedImage } from "./preload.js";
 
 let backgroundObject = null;
+let backgroundRequestId = 0;
+let boundCanvas = null;
 let characterObject = null;
 let hideSelectionTimer = null;
 
@@ -10,9 +13,9 @@ const CARD_WIDTH = 697;
 const CARD_HEIGHT = 1016;
 
 const BACKGROUND_LIST = [
-    { id: "background1", name: "Aタイプ (ひみつ★2)", path: "./backA1_1.png" },
-    { id: "background2", name: "Aタイプ (ひみつ★3)", path: "./backA1.png" },
-    { id: "background3", name: "Bタイプ (おねがい)", path: "./backB2.png" }
+    { id: "background1", name: "ひみつ ★2", path: "./backA1_1.png" },
+    { id: "background2", name: "ひみつ ★3", path: "./backA1.png" },
+    { id: "background3", name: "おねがい", path: "./backB2.png" }
 ];
 
 export function initImages(){
@@ -39,19 +42,21 @@ export function initImages(){
     characterInput.onchange = uploadCharacter;
     backgroundSelectArea.style.display = "block";
 
-    backgroundSelect.value = BACKGROUND_LIST[0].id;
-    drawBackground(BACKGROUND_LIST[0].path);
+    backgroundSelect.value = getCurrentCardType().type === "B"
+        ? "background3"
+        : "background1";
+    backgroundSelect.onchange();
 
     const canvas = getCanvas();
 
-    if(canvas){
+    if(canvas && canvas !== boundCanvas){
+        boundCanvas = canvas;
         canvas.on("object:moving", startHideSelectionTimer);
         canvas.on("object:scaling", startHideSelectionTimer);
         canvas.on("object:rotating", startHideSelectionTimer);
         canvas.on("mouse:down", startHideSelectionTimer);
+        enableTouchZoom();
     }
-
-    enableTouchZoom();
 }
 
 function setupBackgroundSelect(backgroundSelect){
@@ -73,6 +78,7 @@ function drawBackground(path){
     const canvas = getCanvas();
 
     if(!canvas) return;
+    const requestId = ++backgroundRequestId;
 
     if(backgroundObject){
         canvas.remove(backgroundObject);
@@ -80,6 +86,8 @@ function drawBackground(path){
     }
 
     cloneCachedImage(path, img => {
+
+        if(!img || requestId !== backgroundRequestId) return;
 
         img.set({
             left: CARD_WIDTH / 2,
@@ -361,6 +369,7 @@ export function restoreCharacterState(state){
 
 export function clearImageReferences(){
 
+    backgroundRequestId++;
     backgroundObject = null;
     characterObject = null;
 

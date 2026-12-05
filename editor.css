@@ -161,12 +161,24 @@ header h1{
     border-right:1px solid rgba(255,255,255,.7);
 }
 
-.item{
-    margin-bottom:16px;
-    padding:14px;
+.menuGroup{
+    min-width:0;
+    margin:0 0 18px;
+    padding:12px 14px 14px;
+    border:1px solid #eadff3;
     border-radius:16px;
     background:rgba(255,255,255,.72);
-    box-shadow:0 6px 18px rgba(100,80,130,.08);
+}
+
+.menuGroup legend{
+    padding:0 6px;
+    color:#51395e;
+    font-size:15px;
+    font-weight:700;
+}
+
+.item + .item{
+    margin-top:12px;
 }
 
 .item label{
@@ -189,53 +201,58 @@ header h1{
     font-size:15px;
 }
 
-.item input[type="checkbox"]{
-    margin-right:8px;
-}
-
-#resetButton,
-#saveButton{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:14px;
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:.2s;
-}
-
-#resetButton{
-    background:linear-gradient(135deg,#999,#666);
-    margin-top:10px;
-}
-
-#saveButton{
-    margin:0;
-    background:linear-gradient(
-        135deg,
-        #FF5D8F 0%,
-        #FF7A7A 45%,
-        #FFA36C 100%
-    );
-}
-
-#resetButton:hover,
-#saveButton:hover{
-    transform:translateY(-1px);
-    opacity:.9;
-}
-
 .preview{
     flex:1;
+    min-width:0;
     display:flex;
-    justify-content:center;
-    align-items:center;
-    overflow:hidden;
-    padding:20px;
+    flex-direction:column;
+    padding:16px;
     background:
         radial-gradient(circle at top left,rgba(255,255,255,.9),rgba(255,255,255,0) 36%),
         linear-gradient(135deg,#fff1fb,#e7f3ff);
+}
+
+.previewStage{
+    flex:1;
+    min-height:0;
+    overflow:hidden;
+}
+
+.previewActions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding-top:10px;
+}
+
+.previewActions button{
+    min-height:44px;
+    padding:9px 22px;
+    border:1px solid transparent;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+#resetButton{
+    border-color:#e4d2ec;
+    background:#fff;
+    color:#604669;
+}
+
+#saveButton{
+    background:#a83271;
+    color:#fff;
+}
+
+.previewActions button:hover{
+    filter:brightness(.94);
+}
+
+.previewActions button:disabled{
+    opacity:.65;
+    cursor:wait;
 }
 
 .canvasContainer{
@@ -400,13 +417,12 @@ header h1{
     .preview{
         order:1;
         width:100%;
-        height:auto;
-        min-height:auto;
-        padding:16px 0;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        overflow:visible;
+        padding:12px 16px 16px;
+    }
+
+    .previewStage{
+        flex:none;
+        height:clamp(250px, 52svh, 440px);
     }
 
     .menu{
@@ -425,20 +441,6 @@ header h1{
         padding:24px;
     }
 
-    .item{
-        padding:12px;
-        margin-bottom:12px;
-    }
-
-    .canvasContainer{
-        width:100%;
-        height:auto;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        overflow:visible;
-    }
-
     .canvas-container{
         margin:0 auto;
         transform-origin:center center;
@@ -454,64 +456,6 @@ header h1{
 
 
 /* ===========================
-   フローティングボタン
-=========================== */
-
-.floatingButtons{
-    position:fixed;
-
-    right:24px;
-    bottom:24px;
-
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-
-    z-index:99999;
-
-    /* 親要素やスクロールの影響を受けにくくする */
-    transform:translateZ(0);
-    isolation:isolate;
-}
-
-.floatingButtons button{
-    width:64px;
-    height:64px;
-
-    border:none;
-    border-radius:50%;
-
-    color:white;
-    font-size:13px;
-    font-weight:bold;
-
-    cursor:pointer;
-
-    box-shadow:0 8px 24px rgba(0,0,0,.25);
-
-    transition:.2s;
-}
-
-.floatingButtons button:hover{
-    transform:translateY(-3px) scale(1.05);
-}
-
-#saveButton{
-    margin:0;
-    background:linear-gradient(
-        135deg,
-        #FF5D8F 0%,
-        #FF7A7A 45%,
-        #FFA36C 100%
-    );
-}
-
-#resetButton{
-    margin:0;
-    background:linear-gradient(135deg,#999,#666);
-}
-
-/* ===========================
    シリアル・テキスト切替スイッチ
 =========================== */
 
@@ -523,7 +467,15 @@ header h1{
 }
 
 .serialSwitch input{
-    display:none;
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.serialSwitch input:focus-visible + .serialSlider,
+.cardTypeSwitch input:focus-visible + .cardTypeSlider{
+    outline:2px solid #a83271;
+    outline-offset:3px;
 }
 
 .serialSlider{
@@ -640,25 +592,6 @@ header h1{
         inset 0 1px 0 rgba(255,255,255,.55),
         0 12px 24px rgba(255,170,210,.32);
 }
-
-@media(max-width:900px){
-
-    .floatingButtons{
-        position:fixed;
-
-        right:16px;
-        bottom:16px;
-
-        z-index:99999;
-    }
-
-    .floatingButtons button{
-        width:58px;
-        height:58px;
-        font-size:12px;
-    }
-}
-
 
 #loadingScreen{
     position:fixed;
@@ -853,7 +786,7 @@ body.modalOpen{
 }
 
 /* 読み込み中は保存・新規ボタンを非表示 */
-body.isLoading .floatingButtons{
+body.isLoading .previewActions{
     display:none;
 }
 

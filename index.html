@@ -70,6 +70,7 @@
             <li>2026/07/11　ひみつ版のレアリティ変更機能を追加しました　Ver.2.03</li>
             <li>2026/07/14　属性「じょうねつ」を追加しました　Ver.2.04</li>
             <li>2026/07/16　属性「きぼう」を追加しました　Ver.2.14</li>
+            <li>おねがい版で★2・★4に対応しました　Ver.2.16</li>
         </ul>
 
         <h2>修正情報</h2>
@@ -84,11 +85,10 @@
         <h2>実装予定</h2>
 
         <ul>
-            <li>おねがい版レアリティ変更機能の更新</li>
             <li>新規フレームや新規属性素材の順次追加</li>
         </ul>
 
-        <p style="text-align:right;">Ver.2.15</p>
+        <p style="text-align:right;">Ver.2.16</p>
     </div>
 </div>
 
@@ -106,7 +106,7 @@
 
         <h3>カード構成物</h3>
         <ul>
-            <li>マイキャラの画像に合ったフレームなどを自由に選択してください。</li>
+            <li>カードタイプとレアリティを選んでから、マイキャラの画像に合うフレームを選んでください。</li>
         </ul>
         
          <h3>テキスト挿入</h3>
@@ -126,128 +126,100 @@
 </div>
 
 <div class="editor">
+    <aside class="menu" aria-label="カードの編集">
+        <fieldset class="menuGroup">
+            <legend>カード設定</legend>
+            <div class="item" id="cardTypeArea">
+                <label for="cardTypeToggle">カードタイプ</label>
+                <label class="cardTypeSwitch">
+                    <input type="checkbox" id="cardTypeToggle" aria-label="おねがいアイプリ">
+                    <span class="cardTypeSlider" aria-hidden="true">
+                        <span class="cardTypeLabel typeA">ひみつ</span>
+                        <span class="cardTypeLabel typeB">おねがい</span>
+                    </span>
+                </label>
+            </div>
 
-    <aside class="menu">
+            <div class="item" id="rarityArea">
+                <label for="rarity">レアリティ</label>
+                <select id="rarity"></select>
+            </div>
+        </fieldset>
 
-     <div class="item" id="cardTypeArea">
-    <label>カードタイプ</label>
+        <fieldset class="menuGroup">
+            <legend>デザイン</legend>
+            <div class="item">
+                <label for="character">マイキャラ画像（1枚）</label>
+                <input type="file" id="character" accept="image/*">
+            </div>
+            <div class="item">
+                <label for="frame">フレーム</label>
+                <select id="frame"></select>
+            </div>
+            <div class="item" id="backgroundSelectArea">
+                <label for="backgroundSelect">背景</label>
+                <select id="backgroundSelect"></select>
+            </div>
+            <div class="item" id="attributeArea">
+                <label for="attribute">属性</label>
+                <select id="attribute"></select>
+            </div>
+            <div class="item" id="buzzPowerArea">
+                <label for="buzzPower">バズパワー</label>
+                <select id="buzzPower"></select>
+            </div>
+        </fieldset>
 
-    <label class="cardTypeSwitch">
-        <input type="checkbox" id="cardTypeToggle">
-
-        <span class="cardTypeSlider">
-            <span class="cardTypeLabel typeA">
-                ひみつ
-            </span>
-
-            <span class="cardTypeLabel typeB">
-                おねがい
-            </span>
-        </span>
-    </label>
-</div>
-        
-<div class="item" id="rarityArea">
-    <label>レアリティ選択</label>
-
-    <select id="rarity">
-        <option value="star2">☆2</option>
-        <option value="star3">☆3</option>
-        <option value="star4">☆4</option>
-    </select>
-</div>
-        
-         <div class="item">
-            <label>フレーム選択</label>
-            <select id="frame"></select>
-        </div>
-
-        <div class="item" id="backgroundSelectArea">
-            <label>背景タイプ選択</label>
-            <select id="backgroundSelect"></select>
-        </div>
-
-        <div class="item">
-            <label>マイキャラ画像挿入（最大1枚）</label>
-            <input type="file" id="character" accept="image/*">
-        </div>
-
-        <div class="item" id="attributeArea">
-            <label>属性選択</label>
-            <select id="attribute"></select>
-        </div>
-
-        <div class="item" id="buzzPowerArea">
-            <label>バズパワー選択</label>
-            <select id="buzzPower"></select>
-        </div>
-
-      <div class="item" id="textArea">
-
-    <label>テキスト類管理</label>
-          
-    <label class="serialSwitch">
-        <input type="checkbox" id="textVisible">
-
-        <span class="serialSlider">
-            <span class="serialLabel auto">表示</span>
-            <span class="serialLabel manual">非表示</span>
-        </span>
-    </label>
-
-</div>
-        
-        <div class="item" id="nameArea">
-            <label>名前（最大5文字）</label>
-            <input id="cardName" type="text" maxlength="5" placeholder="例：♥みつき♥">
-        </div>
-
-        <div class="item" id="costumeArea">
-            <label>衣装名（最大19文字・漢字非対応）</label>
-            <input id="costumeName" type="text" maxlength="19" placeholder="例：おとぎばなしシンデレラ">
-        </div>
-
- <div class="item" id="serialModeArea">
-    <label>シリアル番号管理</label>
-
-    <label class="serialSwitch">
-        <input type="checkbox" id="serialModeToggle" checked>
-
-        <span class="serialSlider">
-            <span class="serialLabel auto">自動入力</span>
-            <span class="serialLabel manual">手動入力</span>
-        </span>
-    </label>
-</div>
-
-<div class="item" id="serialManualArea" style="display:none;">
-    <label>シリアル番号設定（半角英数字のみ）</label>
-    <input
-        id="serialManual"
-        type="text"
-        maxlength="7"
-        placeholder="ABC-123"
-    >
-</div>
-
+        <fieldset class="menuGroup">
+            <legend>文字・番号</legend>
+            <div class="item" id="textArea">
+                <label for="textVisible">文字の表示</label>
+                <label class="serialSwitch">
+                    <input type="checkbox" id="textVisible">
+                    <span class="serialSlider" aria-hidden="true">
+                        <span class="serialLabel auto">表示</span>
+                        <span class="serialLabel manual">非表示</span>
+                    </span>
+                </label>
+            </div>
+            <div class="item" id="nameArea">
+                <label for="cardName">名前（最大5文字）</label>
+                <input id="cardName" type="text" maxlength="5" placeholder="例：♥みつき♥">
+            </div>
+            <div class="item" id="costumeArea">
+                <label for="costumeName">衣装名（最大19文字・漢字非対応）</label>
+                <input id="costumeName" type="text" maxlength="19" placeholder="例：おとぎばなしシンデレラ">
+            </div>
+            <div class="item" id="serialModeArea">
+                <label for="serialModeToggle">シリアル番号</label>
+                <label class="serialSwitch">
+                    <input type="checkbox" id="serialModeToggle" checked>
+                    <span class="serialSlider" aria-hidden="true">
+                        <span class="serialLabel auto">自動入力</span>
+                        <span class="serialLabel manual">手動入力</span>
+                    </span>
+                </label>
+            </div>
+            <div class="item" id="serialManualArea" style="display:none;">
+                <label for="serialManual">シリアル番号（半角英数字）</label>
+                <input id="serialManual" type="text" maxlength="7" placeholder="ABC-123">
+            </div>
+        </fieldset>
     </aside>
 
-    <main class="preview">
-        <div class="canvasContainer">
-            <canvas id="cardCanvas" width="697" height="1016"></canvas>
+    <main class="preview" aria-label="カードのプレビュー">
+        <div class="previewStage">
+            <div class="canvasContainer">
+                <canvas id="cardCanvas" width="697" height="1016"></canvas>
+            </div>
+        </div>
+        <div class="previewActions">
+            <button id="resetButton" type="button">新規作成</button>
+            <button id="saveButton" type="button">画像を保存</button>
         </div>
     </main>
-
-</div>
-
-</div> <!-- editorここまで -->
-
-<div class="floatingButtons">
-    <button id="saveButton" title="保存">保存</button>
-    <button id="resetButton" title="新規作成">新規</button>
 </div>
 
 <script type="module" src="./editor.js"></script>
-
 </body>
 </html>

@@ -283,9 +283,6 @@ const TEXT_STYLE = {
     },
 
     B: {
-        /* ===========================
-           現在のBタイプ
-        =========================== */
         normal: {
             frame1: createBTextStyle("#DA136F"),
             frame2: createBTextStyle("#0EC6FF"),
@@ -293,18 +290,6 @@ const TEXT_STYLE = {
             frame4: createBTextStyle("#DF871F"),
             frame5: createBTextStyle("#C91C27"),
             frame6: createBTextStyle("#5A0085")
-        },
-
-        /* ===========================
-           将来のBタイプ★4用
-           現在はnormalと同じ色
-        =========================== */
-        star4: {
-            frame1: createBTextStyle("#DA136F"),
-            frame2: createBTextStyle("#0EC6FF"),
-            frame3: createBTextStyle("#008052"),
-            frame4: createBTextStyle("#DF871F"),
-            frame5: createBTextStyle("#C91C27")
         }
     }
 };
