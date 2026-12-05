@@ -165,7 +165,7 @@ header h1{
     min-width:0;
     margin:0 0 18px;
     padding:12px 14px 14px;
-    border:1px solid #ad96bc;
+    border:1px solid #ded0e6;
     border-radius:16px;
     background:#faf6fc;
 }
@@ -195,7 +195,7 @@ header h1{
     width:100%;
     padding:11px;
     min-height:44px;
-    border:1px solid #897499;
+    border:1px solid #c6b4d1;
     border-radius:12px;
     background-color:#fff;
     color:#35273f;
@@ -214,7 +214,7 @@ header h1{
 .item input[type="file"]::file-selector-button{
     margin-inline-end:8px;
     padding:6px 10px;
-    border:1px solid #897499;
+    border:1px solid #c6b4d1;
     border-radius:8px;
     background:#f4eafa;
     color:#4f365d;
@@ -520,7 +520,6 @@ header h1{
 }
 
 .serialSlider{
-    border:1px solid #897499;
     position:relative;
 
     display:flex;
@@ -718,7 +717,6 @@ header h1{
 }
 
 .cardTypeSlider{
-    border:1px solid #897499;
     position:relative;
 
     display:flex;
